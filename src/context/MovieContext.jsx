@@ -4,7 +4,7 @@ const MovieContext = createContext();
 
 export const MovieProvider = ({ children }) => {
 
-    // API Key from .ENV File
+
     const API_KEY = import.meta.env.VITE_TMDB_API_KEY
 
     const [nowPlayingMovies, setNowPlayingMovies] = useState([])

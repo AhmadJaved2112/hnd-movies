@@ -1,8 +1,9 @@
+// components/MoviesCarousel.jsx
 import React, { useState, useEffect } from 'react';
 import { FaAngleLeft, FaAngleRight } from 'react-icons/fa';
+import { Link } from 'react-router-dom';  // Link import kiya
 
 const MoviesCarousel = ({ API_Data }) => {
-
     const [currentIndex, setCurrentIndex] = useState(0);
     const [cardsToShow, setCardsToShow] = useState(5);
 
@@ -59,10 +60,10 @@ const MoviesCarousel = ({ API_Data }) => {
                 </div>
             </div>
 
-            {/* Carousel - YAHAN FIX KIYA */}
+            {/* Carousel */}
             <div className="relative overflow-hidden">
                 <div 
-                    className="flex transition-transform duration-500 ease-in-out -mx-2" // Negative margin for offset
+                    className="flex transition-transform duration-500 ease-in-out -mx-2"
                     style={{
                         transform: `translateX(-${currentIndex * (100 / cardsToShow)}%)`
                     }}
@@ -72,34 +73,37 @@ const MoviesCarousel = ({ API_Data }) => {
                             key={movie.id}
                             className="shrink-0 w-full md:w-1/3 lg:w-1/5 px-2"
                         >
-                            <div className="bg-[#1C1C1E] rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300 h-full">
-                                <div className="h-64 overflow-hidden">
-                                    <img
-                                        src={`https://image.tmdb.org/t/p/w500${movie.poster_path}`}
-                                        alt={movie.title}
-                                        className="w-full h-full object-cover hover:scale-110 transition-transform duration-300"
-                                        onError={(e) => {
-                                            e.target.src = 'https://via.placeholder.com/500x750?text=No+Image';
-                                        }}
-                                    />
-                                </div>
-                                <div className="p-4">
-                                    <h3 className="text-lg font-semibold text-white mb-2 line-clamp-1">
-                                        {movie.title}
-                                    </h3>
-                                    <div className="flex items-center justify-between">
-                                        <div className="flex items-center">
-                                            <span className="text-yellow-400 mr-1">★</span>
-                                            <span className="text-white font-semibold">
-                                                {movie.vote_average ? movie.vote_average.toFixed(1) : 'N/A'}
+                            {/* YAHAN LINK ADD KIYA */}
+                            <Link to={`/movie-details/${movie.id}`}>
+                                <div className="bg-[#1C1C1E] rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300 h-full hover:scale-105 transform transition-all duration-300">
+                                    <div className="h-64 overflow-hidden">
+                                        <img
+                                            src={`https://image.tmdb.org/t/p/w500${movie.poster_path}`}
+                                            alt={movie.title}
+                                            className="w-full h-full object-cover hover:scale-110 transition-transform duration-300"
+                                            onError={(e) => {
+                                                e.target.src = 'https://via.placeholder.com/500x750?text=No+Image';
+                                            }}
+                                        />
+                                    </div>
+                                    <div className="p-4">
+                                        <h3 className="text-lg font-semibold text-white mb-2 line-clamp-1">
+                                            {movie.title}
+                                        </h3>
+                                        <div className="flex items-center justify-between">
+                                            <div className="flex items-center">
+                                                <span className="text-yellow-400 mr-1">★</span>
+                                                <span className="text-white font-semibold">
+                                                    {movie.vote_average ? movie.vote_average.toFixed(1) : 'N/A'}
+                                                </span>
+                                            </div>
+                                            <span className="text-gray-400 text-sm">
+                                                {movie.release_date || 'N/A'}
                                             </span>
                                         </div>
-                                        <span className="text-gray-400 text-sm">
-                                            {movie.release_date || 'N/A'}
-                                        </span>
                                     </div>
                                 </div>
-                            </div>
+                            </Link>
                         </div>
                     ))}
                 </div>
